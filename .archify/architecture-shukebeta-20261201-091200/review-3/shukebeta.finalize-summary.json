@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\candidate.json",
+    "sha256": "9ce61dfc2fbb734f8fe006e23db8a0b2bb94607ce63865402c55c20cae1aa032",
+    "bytes": 3907
+  },
+  "artifact": {
+    "path": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\shukebeta.html",
+    "sha256": "a132fc467832b74193f8789e3ea64f7077c304001840d739f403435ff5a7fcb4",
+    "bytes": 829978
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\review-3\\shukebeta.finalize.json",
+    "summaryReceipt": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\review-3\\shukebeta.finalize-summary.json",
+    "browserCheckReceipt": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\review-3\\shukebeta.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "checkedAt": "2026-12-01T01:22:05.720Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.1.0 → 3.3.3. A previous check at 2026-12-01T01:22:05.720Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8151,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "web-api",
+            "from": "web",
+            "to": "api",
+            "label": "WebSocket 遥控",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 3,
+          "stretch": 1.25
+        },
+        {
+          "relationship": {
+            "id": "api-db",
+            "from": "api",
+            "to": "db",
+            "label": "写事件",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "web → api needs 3 bends: move node web or api so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "api → db needs 3 bends: move node api or db so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

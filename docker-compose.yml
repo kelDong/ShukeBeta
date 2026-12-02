@@ -1,0 +1,14 @@
+name: shukebeita
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: shukebeita-mqtt
+    restart: unless-stopped
+    ports:
+      - "1884:1883"   # MQTT（1883 已被其他项目 EMQX 占用，故用 1884）
+      - "9001:9001"   # WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log

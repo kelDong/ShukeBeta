@@ -1,0 +1,52 @@
+{
+  "$comment": "舒克贝塔移动监控巡检平台 - harness 项目配置",
+  "project": {
+    "name": "shukebeta-platform",
+    "displayName": "舒克贝塔 · 移动监控巡检平台",
+    "version": "0.1.0",
+    "language": "zh-CN",
+    "docs": {
+      "prd": "PRD-舒克贝塔移动监控巡检平台.md",
+      "plan": "项目计划.md",
+      "instructions": ".harness/instructions.md",
+      "rules": ".harness/rules/rules.md",
+      "memory": ".harness/memory/",
+      "changes": ".harness/changes/",
+      "wiki": ".harness/wiki/"
+    }
+  },
+  "milestones": [
+    { "id": "M0", "name": "采购验货", "status": "in_progress" },
+    { "id": "M1", "name": "哨兵系统（检测+推送+自动处置+旁路）", "status": "pending" },
+    { "id": "M2", "name": "视频监控模块", "status": "pending" },
+    { "id": "M3", "name": "移动机器人（遥控+避障+循迹）", "status": "pending" },
+    { "id": "M4", "name": "机器人+摄像头整合+告警联动", "status": "pending" },
+    { "id": "M5", "name": "定时巡检+看板", "status": "pending" },
+    { "id": "M6", "name": "搜索模式+场景剧本+一键演示", "status": "pending" },
+    { "id": "M7", "name": "OTA+远程访问", "status": "pending" }
+  ],
+  "environments": {
+    "firmware": {
+      "toolchain": "arduino-cli 或 Arduino IDE 2.x",
+      "boards": ["esp32:esp32:esp32", "esp32:esp32:esp32cam"],
+      "libraries": ["WiFi", "ESP32WebServer", "PubSubClient", "DHT sensor library", "ESP32Servo"]
+    },
+    "server": {
+      "runtime": "python>=3.11",
+      "dependencies": ["paho-mqtt", "fastapi", "uvicorn", "pydantic"],
+      "entry": "server/main.py"
+    },
+    "web": {
+      "approach": "vanilla-html-js",
+      "entry": "web/index.html"
+    }
+  },
+  "safety": {
+    "sentinelStandalone": true,
+    "actuatorDoubleConfirm": true,
+    "misfireDebounceMs": 3000,
+    "heartbeatIntervalSec": 60,
+    "offlineAlertAfterSec": 120,
+    "robotStopOnLinkLossSec": 3
+  }
+}

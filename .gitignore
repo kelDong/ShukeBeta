@@ -1,0 +1,33 @@
+# 固件与构建产物
+firmware/**/build/
+firmware/**/.pio/
+*.elf
+*.bin
+*.hex
+
+# Python
+server/__pycache__/
+server/.venv/
+*.pyc
+.env
+
+# 凭据（真实值不入库，只入库 .example 模板）
+firmware/**/secrets.h
+server/.env
+
+# 数据与存档（不入库）
+server/data/
+web/captures/
+mosquitto/log/
+mosquitto/data/
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 大文件
+docs/**/*.psd

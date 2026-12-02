@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "67dfa4e8-ccac-4674-b5c3-79c9e4d8b8e0",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\candidate.json",
+  "output": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\shukebeta.html",
+  "specification": {
+    "sha256": "9ce61dfc2fbb734f8fe006e23db8a0b2bb94607ce63865402c55c20cae1aa032",
+    "bytes": 3907
+  },
+  "artifact": {
+    "sha256": "a132fc467832b74193f8789e3ea64f7077c304001840d739f403435ff5a7fcb4",
+    "bytes": 829978
+  }
+}

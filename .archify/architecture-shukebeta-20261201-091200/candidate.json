@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "舒克贝塔 · 移动监控巡检平台 总体架构",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-shukebeta-20261201-091200/shukebeta.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "phone", "type": "external", "label": "管理者手机", "sublabel": "浏览器 · 推送接收", "pos": [40, 60], "size": [150, 60] },
+    { "id": "web", "type": "frontend", "label": "指挥中心看板", "sublabel": "HTTP :8080 · WebSocket", "pos": [280, 60], "size": [200, 64] },
+    { "id": "api", "type": "backend", "label": "核心服务（FastAPI）", "sublabel": ":8000 规则引擎 · 调度 · 存档", "pos": [540, 60], "size": [200, 64] },
+    { "id": "push", "type": "cloud", "label": "推送网关", "sublabel": "Bark / Server酱", "pos": [800, 60], "size": [160, 64] },
+    { "id": "broker", "type": "messagebus", "label": "MQTT Broker", "sublabel": "Mosquitto :1883", "pos": [540, 240], "size": [160, 64] },
+    { "id": "db", "type": "database", "label": "事件存档", "sublabel": "SQLite / 文件", "pos": [800, 240], "size": [160, 64] },
+    { "id": "sentinel", "type": "security", "label": "哨兵（DevKit V1）", "sublabel": "漏水·蜂鸣·继电器→电动阀", "pos": [80, 430], "size": [200, 64], "tag": "安全本地闭环" },
+    { "id": "cam", "type": "backend", "label": "ESP32-CAM", "sublabel": "OV2640 · MJPEG :80", "pos": [400, 430], "size": [160, 64] },
+    { "id": "robot", "type": "backend", "label": "贝塔（DevKit V1）", "sublabel": "TB6612 · 超声波 · 循迹 · DHT22", "pos": [680, 430], "size": [200, 64] },
+    { "id": "drone", "type": "external", "label": "舒克（远期）", "sublabel": "ArduPilot 无人机", "pos": [960, 430], "size": [160, 64], "tag": "远期规划" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "指挥中心（服务端电脑）", "wraps": ["web", "api", "push", "broker", "db"] },
+    { "kind": "region", "label": "现场节点（WiFi 局域网）", "wraps": ["sentinel", "cam", "robot", "drone"] }
+  ],
+  "connections": [
+    { "id": "phone-web", "from": "phone", "to": "web", "label": "HTTP :8080", "variant": "emphasis" },
+    { "id": "web-api", "from": "web", "to": "api", "label": "WebSocket 遥控" },
+    { "id": "api-push", "from": "api", "to": "push", "label": "告警推送" },
+    { "id": "push-phone", "from": "push", "to": "phone", "label": "推送 ≤10s", "fromSide": "top", "toSide": "top", "via": [[880, 20], [115, 20]] },
+    { "id": "api-broker", "from": "api", "to": "broker", "label": "pub/sub" },
+    { "id": "api-db", "from": "api", "to": "db", "label": "写事件", "fromSide": "right", "toSide": "top", "via": [[760, 92], [760, 220], [880, 220]] },
+    { "id": "sentinel-leak", "from": "sentinel", "to": "broker", "label": "事件/心跳" },
+    { "id": "broker-sentinel-cmd", "from": "broker", "to": "sentinel", "label": "命令·派单" },
+    { "id": "cam-event", "from": "cam", "to": "broker", "label": "事件" },
+    { "id": "broker-cam-cmd", "from": "broker", "to": "cam", "label": "命令" },
+    { "id": "robot-telemetry", "from": "robot", "to": "broker", "label": "遥测" },
+    { "id": "broker-robot-cmd", "from": "broker", "to": "robot", "label": "命令·派单" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "三条独立通道", "items": ["MQTT :1883 事件/状态/命令", "MJPEG :80 手机直连摄像头拉流，不经服务端", "WebSocket :8000 网页遥控"] },
+    { "dot": "emerald", "title": "安全闭环在本地", "items": ["漏水→防抖→蜂鸣→关阀全在哨兵固件内完成", "物理旁路开关不经软件", "机器人失联 3s 自动停车"] },
+    { "dot": "rose", "title": "降级策略", "items": ["任一通道故障只降级不瘫痪", "推送失败不影响本地防护", "心跳缺失 2 分钟推送离线告警"] }
+  ]
+}

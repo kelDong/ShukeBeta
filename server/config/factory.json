@@ -1,0 +1,25 @@
+{
+  "$comment": "场景剧本：厂房/仓储模式。切场景只改配置，不改固件。",
+  "scenario": "factory",
+  "displayName": "厂房/仓储巡检模式",
+  "patrol": {
+    "schedule": ["09:00", "15:00"],
+    "route": "loop-line-A",
+    "checkpoints": [
+      { "id": 1, "name": "仓库门口", "sensors": ["pir", "camera"] },
+      { "id": 2, "name": "设备区", "sensors": ["camera", "dht22", "current"] },
+      { "id": 3, "name": "水暖间", "sensors": ["water-leak", "camera"] }
+    ]
+  },
+  "sentinel": {
+    "sensorGroups": ["water-leak", "smoke", "dht22", "pir"],
+    "actuator": { "type": "water-valve", "onLeak": true, "confirmSeconds": 5 }
+  },
+  "alertRules": [
+    { "id": "leak", "condition": "water-leak.on >= 3s", "action": ["buzzer", "close-valve", "push", "dispatch-robot"] },
+    { "id": "smoke", "condition": "mq2.alarm", "action": ["buzzer", "push", "dispatch-robot"] },
+    { "id": "temp-high", "condition": "dht22.temp > 45C", "action": ["push"] },
+    { "id": "intrusion", "condition": "pir.triggered && schedule.night", "action": ["push", "dispatch-robot"] },
+    { "id": "ac-left-on", "condition": "current.on && time >= 22:30", "action": ["push"] }
+  ]
+}

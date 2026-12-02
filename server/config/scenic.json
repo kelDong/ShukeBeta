@@ -1,0 +1,24 @@
+{
+  "$comment": "场景剧本：景区巡逻模式。切场景只改配置，不改固件。",
+  "scenario": "scenic",
+  "displayName": "景区巡逻监控模式",
+  "patrol": {
+    "schedule": ["10:00", "14:00", "17:30"],
+    "route": "loop-line-B",
+    "checkpoints": [
+      { "id": 1, "name": "入口广场", "sensors": ["camera", "pir"] },
+      { "id": 2, "name": "林区防火点", "sensors": ["mq2", "dht22", "camera"] },
+      { "id": 3, "name": "湖边栈道", "sensors": ["water-leak", "camera"] },
+      { "id": 4, "name": "古建筑区", "sensors": ["mq2", "camera", "pir"] }
+    ]
+  },
+  "sentinel": {
+    "sensorGroups": ["smoke", "dht22", "pir"],
+    "actuator": { "type": "siren", "onSmoke": true, "confirmSeconds": 5 }
+  },
+  "alertRules": [
+    { "id": "fire-risk", "condition": "mq2.alarm || dht22.temp > 50C", "action": ["siren", "push", "dispatch-robot", "snapshot"] },
+    { "id": "after-hours", "condition": "pir.triggered && schedule.closed", "action": ["push", "dispatch-robot"] },
+    { "id": "crowd-point", "condition": "camera.motion && density.high", "action": ["push"] }
+  ]
+}

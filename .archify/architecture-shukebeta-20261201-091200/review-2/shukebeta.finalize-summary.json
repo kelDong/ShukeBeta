@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\candidate.json",
+    "sha256": "bd486b7f4f10c680372c1d813e23bf9c4d183dd623314f70137e70f601c22d24",
+    "bytes": 3919
+  },
+  "artifact": {
+    "path": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\shukebeta.html",
+    "sha256": "20904994013c893e0ac4fc1c84e7ad948bedcfb141d10f80eeb73ddd97000db7",
+    "bytes": 831039
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "clean-flow/endpoint-side-direction",
+      "severity": "error",
+      "message": "[clean-flow/endpoint-side-direction] architecture connections[5] id \"api-db\" \"api\" -> \"db\" final segment 4 [820, 240] -> [880, 240] does not honor toSide \"top\" — it must run vertical downward from above; keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 5,
+        "id": "api-db",
+        "from": "api",
+        "to": "db"
+      },
+      "evidence": {
+        "endpoint": "target",
+        "authoredField": "toSide",
+        "sideOrigin": "authored",
+        "side": "top",
+        "segmentIndex": 4,
+        "from": [
+          820,
+          240
+        ],
+        "to": [
+          880,
+          240
+        ],
+        "expectedAxis": "vertical",
+        "expectedDirection": "downward from above"
+      },
+      "supportedFixes": [
+        "keep automatic routing so the renderer can use a side-aware bridge, or set truthful fromSide/toSide with perpendicular via segments"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\review-2\\shukebeta.finalize.json",
+    "summaryReceipt": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\review-2\\shukebeta.finalize-summary.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "checkedAt": "2026-12-01T01:22:05.720Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.1.0 → 3.3.3. A previous check at 2026-12-01T01:22:05.720Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1332,
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "E:\\mm\\Arduino\\esp32摄像头监控\\.archify\\architecture-shukebeta-20261201-091200\\candidate.json",
+    "constraint": "Preserve all semantics and user-fixed geometry. Use references/architecture-layout-repair.md to choose a local repair or connected-scene reflow; edit the existing candidate.",
+    "then": "finalize-once"
+  }
+}
